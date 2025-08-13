@@ -1,0 +1,23 @@
+services:
+  app:
+    build:
+      context: .
+    expose:
+      - "5173"
+    command: bun run dev
+    volumes:
+      - ./src:/app/src
+      - ./static:/app/static
+      - ./vite.config.ts:/app/vite.config.ts
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./svelte.config.js:/app/svelte.config.js
+      - ./uno.config.ts:/app/uno.config.ts
+
+  reverse-proxy:
+    image: nginx:latest
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    expose:
+      - "6001"
+    ports:
+      - "6001:6001"
